@@ -80,7 +80,7 @@ export default function Hero() {
         overflow: 'hidden',
       }}
     >
-      {/* Glow de fondo — más grande y visible */}
+      {/* Glow de fondo */}
       <div
         aria-hidden="true"
         style={{
@@ -88,8 +88,8 @@ export default function Hero() {
           top: '5%',
           left: '50%',
           transform: 'translateX(-50%)',
-          width: 1100,
-          height: 1100,
+          width: 'min(1100px, 90vw)',
+          height: 'min(1100px, 90vw)',
           background: 'radial-gradient(circle, var(--accent-glow) 0%, transparent 55%)',
           opacity: 0.3,
           filter: 'blur(120px)',
@@ -97,18 +97,18 @@ export default function Hero() {
         }}
       />
 
-      <div className="container" style={{ position: 'relative', zIndex: 2 }}>
+      <div className="container" style={{ position: 'relative', zIndex: 2, width: '100%' }}>
         <div
           style={{
             display: 'grid',
             gridTemplateColumns: 'minmax(0, 1.2fr) minmax(0, 1fr)',
-            gap: 'clamp(3rem, 6vw, 6rem)',
+            gap: 'clamp(2rem, 6vw, 6rem)',
             alignItems: 'center',
           }}
           className="hero-grid"
         >
           {/* COLUMNA IZQUIERDA */}
-          <div>
+          <div style={{ minWidth: 0 }}>
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
@@ -123,9 +123,11 @@ export default function Hero() {
                 borderRadius: 'var(--radius-full)',
                 marginBottom: 'var(--space-lg)',
                 fontFamily: 'var(--font-mono)',
-                fontSize: '0.72rem',
+                fontSize: '0.7rem',
                 color: 'var(--accent-bright)',
-                letterSpacing: '0.15em',
+                letterSpacing: '0.12em',
+                maxWidth: '100%',
+                flexWrap: 'wrap',
               }}
             >
               <span
@@ -135,6 +137,7 @@ export default function Hero() {
                   borderRadius: '50%',
                   background: 'var(--success)',
                   boxShadow: '0 0 8px var(--success)',
+                  flexShrink: 0,
                 }}
               />
               A.H. SOLÍS — DIGITAL EXPERIENCE
@@ -145,10 +148,11 @@ export default function Hero() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
               style={{
-                fontSize: 'clamp(3rem, 7.5vw, 6rem)',
+                fontSize: 'clamp(2.6rem, 7.5vw, 6rem)',
                 lineHeight: 1,
                 marginBottom: 'var(--space-lg)',
                 letterSpacing: '-0.035em',
+                wordBreak: 'break-word',
               }}
             >
               Azahel
@@ -170,14 +174,14 @@ export default function Hero() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.4 }}
               style={{
-                fontSize: 'clamp(1.05rem, 1.5vw, 1.25rem)',
+                fontSize: 'clamp(1rem, 1.5vw, 1.25rem)',
                 color: 'var(--text-secondary)',
                 maxWidth: 520,
                 marginBottom: 'var(--space-lg)',
                 lineHeight: 1.7,
               }}
             >
-              Ingeniería, desarrollo y creación de software. 
+              Ingeniería, desarrollo y creación de software.
               Diseño soluciones, desarrollo proyectos y trabajo para convertir ideas en algo tangible.
             </motion.p>
 
@@ -191,8 +195,9 @@ export default function Hero() {
                 gap: '0.6rem',
                 color: 'var(--text-tertiary)',
                 fontFamily: 'var(--font-mono)',
-                fontSize: '0.82rem',
+                fontSize: '0.8rem',
                 marginBottom: 'var(--space-xl)',
+                flexWrap: 'wrap',
               }}
             >
               <MapPin size={15} />
@@ -211,7 +216,7 @@ export default function Hero() {
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '0.6rem',
-                  padding: '1rem 2rem',
+                  padding: '1rem 1.6rem',
                   background: 'var(--accent)',
                   color: 'var(--bg-base)',
                   borderRadius: 'var(--radius-md)',
@@ -221,6 +226,7 @@ export default function Hero() {
                   letterSpacing: '0.03em',
                   transition: 'transform 0.2s var(--ease), box-shadow 0.2s var(--ease)',
                   boxShadow: '0 4px 20px rgba(167, 139, 250, 0.25)',
+                  minHeight: 48,
                 }}
                 onMouseEnter={(e) => {
                   e.currentTarget.style.transform = 'translateY(-2px)';
@@ -239,7 +245,7 @@ export default function Hero() {
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '0.6rem',
-                  padding: '1rem 2rem',
+                  padding: '1rem 1.6rem',
                   background: 'var(--bg-elevated)',
                   color: 'var(--text-primary)',
                   borderRadius: 'var(--radius-md)',
@@ -248,6 +254,7 @@ export default function Hero() {
                   fontSize: '0.88rem',
                   fontFamily: 'var(--font-mono)',
                   transition: 'border-color 0.2s, background 0.2s',
+                  minHeight: 48,
                 }}
                 onMouseEnter={(e) => {
                   e.currentTarget.style.borderColor = 'var(--accent)';
@@ -263,7 +270,7 @@ export default function Hero() {
             </motion.div>
           </div>
 
-          {/* COLUMNA DERECHA: TERMINAL con más aire */}
+          {/* COLUMNA DERECHA: TERMINAL */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             animate={{ opacity: 1, x: 0 }}
@@ -275,28 +282,36 @@ export default function Hero() {
               overflow: 'hidden',
               backdropFilter: 'blur(16px)',
               boxShadow: '0 30px 80px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(167, 139, 250, 0.08) inset',
+              minWidth: 0,
+              maxWidth: '100%',
             }}
+            className="terminal-wrapper"
           >
             {/* Barra superior */}
             <div
               style={{
                 display: 'flex',
                 alignItems: 'center',
-                gap: '0.55rem',
-                padding: '1rem 1.25rem',
+                gap: '0.5rem',
+                padding: '0.75rem 1rem',
                 borderBottom: '1px solid var(--border-subtle)',
                 background: 'rgba(38, 32, 51, 0.6)',
+                minWidth: 0,
               }}
             >
-              <span style={{ width: 11, height: 11, borderRadius: '50%', background: '#FF5F57' }} />
-              <span style={{ width: 11, height: 11, borderRadius: '50%', background: '#FEBC2E' }} />
-              <span style={{ width: 11, height: 11, borderRadius: '50%', background: '#28C840' }} />
+              <span style={{ width: 10, height: 10, borderRadius: '50%', background: '#FF5F57', flexShrink: 0 }} />
+              <span style={{ width: 10, height: 10, borderRadius: '50%', background: '#FEBC2E', flexShrink: 0 }} />
+              <span style={{ width: 10, height: 10, borderRadius: '50%', background: '#28C840', flexShrink: 0 }} />
               <span
                 style={{
                   marginLeft: 'auto',
                   fontFamily: 'var(--font-mono)',
-                  fontSize: '0.72rem',
+                  fontSize: '0.65rem',
                   color: 'var(--text-tertiary)',
+                  overflow: 'hidden',
+                  textOverflow: 'ellipsis',
+                  whiteSpace: 'nowrap',
+                  minWidth: 0,
                 }}
               >
                 azahel@portfolio:~
@@ -305,12 +320,16 @@ export default function Hero() {
 
             {/* Cuerpo terminal */}
             <div
+              className="terminal-body"
               style={{
-                padding: 'var(--space-md) var(--space-md)',
+                padding: 'clamp(0.85rem, 3vw, 1.5rem)',
                 fontFamily: 'var(--font-mono)',
-                fontSize: '0.9rem',
-                lineHeight: 2,
-                minHeight: 380,
+                fontSize: 'clamp(0.68rem, 2.2vw, 0.88rem)',
+                lineHeight: 1.85,
+                minHeight: 'clamp(220px, 40vh, 380px)',
+                overflow: 'hidden',
+                wordBreak: 'break-word',
+                overflowWrap: 'anywhere',
               }}
             >
               <AnimatePresence>
@@ -322,7 +341,7 @@ export default function Hero() {
                     transition={{ duration: 0.15 }}
                     style={{
                       display: 'flex',
-                      gap: '0.6rem',
+                      gap: '0.45rem',
                       color: line.highlight
                         ? 'var(--accent-bright)'
                         : line.muted
@@ -330,6 +349,9 @@ export default function Hero() {
                         : 'var(--text-primary)',
                       fontWeight: line.highlight ? 600 : 400,
                       marginBottom: '0.15rem',
+                      wordBreak: 'break-word',
+                      overflowWrap: 'anywhere',
+                      minWidth: 0,
                     }}
                   >
                     <span
@@ -340,12 +362,20 @@ export default function Hero() {
                     >
                       {line.prompt}
                     </span>
-                    <span>{line.text}</span>
+                    <span
+                      style={{
+                        minWidth: 0,
+                        wordBreak: 'break-word',
+                        overflowWrap: 'anywhere',
+                      }}
+                    >
+                      {line.text}
+                    </span>
                   </motion.div>
                 ))}
               </AnimatePresence>
               {done && (
-                <div style={{ display: 'flex', gap: '0.6rem', marginTop: '0.5rem' }}>
+                <div style={{ display: 'flex', gap: '0.45rem', marginTop: '0.5rem' }}>
                   <span style={{ color: 'var(--accent)' }}>$</span>
                   <TerminalCursor />
                 </div>
@@ -366,9 +396,11 @@ export default function Hero() {
             alignItems: 'center',
             gap: '0.75rem',
             fontFamily: 'var(--font-mono)',
-            fontSize: '0.8rem',
+            fontSize: '0.75rem',
             color: 'var(--text-tertiary)',
             letterSpacing: '0.1em',
+            flexWrap: 'wrap',
+            textAlign: 'center',
           }}
         >
           <span>[ scroll para explorar ]</span>
@@ -384,7 +416,13 @@ export default function Hero() {
 
       <style>{`
         @media (max-width: 960px) {
-          .hero-grid { grid-template-columns: 1fr !important; gap: 3rem !important; }
+          .hero-grid {
+            grid-template-columns: 1fr !important;
+            gap: 2.5rem !important;
+          }
+          .terminal-wrapper {
+            max-width: 100%;
+          }
         }
       `}</style>
     </section>
