@@ -1,0 +1,95 @@
+/* ================================
+   APP LAYOUT v2 — aire + contraste
+   ================================ */
+.app {
+  position: relative;
+  min-height: 100vh;
+  background: var(--bg-base);
+}
+
+/* Vignette sutil */
+.app::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 50%,
+    rgba(0, 0, 0, 0.5) 100%
+  );
+  z-index: 0;
+}
+
+/* ================================
+   SECCIONES — espaciado amplio
+   ================================ */
+.section {
+  position: relative;
+  padding: var(--space-3xl) 0;
+  z-index: 2;
+}
+
+.section--alt {
+  background: var(--bg-deep);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.section > .container { position: relative; z-index: 1; }
+
+/* ================================
+   SECTION HEADER — con más presencia
+   ================================ */
+.section-header {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-xl);
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--border-subtle);
+  flex-wrap: wrap;
+}
+.section-header__index {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  color: var(--accent);
+  letter-spacing: 0.12em;
+  font-weight: 500;
+}
+.section-header__title {
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  line-height: 1;
+}
+.section-header__subtitle {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-tertiary);
+  margin-left: auto;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+}
+
+/* ================================
+   TIPOGRAFÍA DE CONTENIDO
+   ================================ */
+.section-intro {
+  font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+  color: var(--text-secondary);
+  max-width: 680px;
+  margin-bottom: var(--space-xl);
+  line-height: 1.7;
+}
+
+/* ================================
+   RESPONSIVE
+   ================================ */
+@media (max-width: 768px) {
+  .section { padding: var(--space-2xl) 0; }
+  .section-header__subtitle { display: none; }
+  .section-header { margin-bottom: var(--space-lg); }
+}
+
+@media (max-width: 480px) {
+  .section { padding: var(--space-xl) 0; }
+}
