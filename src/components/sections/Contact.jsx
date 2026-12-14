@@ -286,7 +286,7 @@ export default function Contact() {
                   letterSpacing: '0.05em',
                 }}
               >
-                A.H. — Azahel Solís
+                A.H. — Azahel Solís.
               </p>
             </div>
           </div>
